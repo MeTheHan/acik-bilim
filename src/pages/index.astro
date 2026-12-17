@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrbitHeroCanvas from '../components/OrbitHeroCanvas.astro';
+import { sites, totals, siteUrl } from '../data/catalog';
+import { url } from '../utils/paths';
+---
+
+<BaseLayout title="Ana Sayfa" description="Açık Fizik, Açık Kimya, Açık Matematik ve Açık Biyoloji — 100 ünite, 303 derin ders ve 303 etkileşimli simülasyon tek açık bilim portalında.">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">✨ %100 Ücretsiz · Reklamsız · Açık Kaynak</span>
+        <h1>
+          Temel Bilimleri Ezberleyerek Değil, <span class="grad">Deneyerek</span> Öğren.
+        </h1>
+        <p class="hero-lead">
+          <strong>Açık Fizik</strong>, <strong>Açık Kimya</strong>, <strong>Açık Matematik</strong> ve <strong>Açık Biyoloji</strong> tek çatı altında!
+          Lise (TYT/AYT) ve Üniversite için toplam <strong>{totals.units} ünite</strong>, <strong>{totals.lessons} derin ders</strong> ve <strong>{totals.sims} etkileşimli Canvas simülasyonu</strong>.
+        </p>
+
+        <div class="hero-search" data-open-search role="button" tabindex="0" aria-label="4 platformda ara">
+          <span>🔍</span>
+          <span>4 platformda ara: Newton, DNA, türev, asit-baz, ozmoz, CRISPR…</span>
+          <kbd>Ctrl K</kbd>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn" href="#platformlar">🚀 4 Platformu Keşfet</a>
+          <a class="btn btn-outline" href={url('/kesfet/')}>🗺️ 100 Ünite & 303 Sim</a>
+          <a class="btn btn-outline" href={url('/yol-haritasi/')}>🎯 Çalışma Rotaları</a>
+        </div>
+      </div>
+
+      <OrbitHeroCanvas />
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="container stats-strip">
+    <div class="stat card"><strong>{totals.sites}</strong><span>Bilim Platformu</span></div>
+    <div class="stat card"><strong>{totals.units}</strong><span>Kapsamlı Ünite</span></div>
+    <div class="stat card"><strong>{totals.lessons}</strong><span>Derin Ders</span></div>
+    <div class="stat card"><strong>{totals.sims}</strong><span>Etkileşimli Simülasyon</span></div>
+    <div class="stat card"><strong>{totals.generators}</strong><span>SAT Soru Üreticisi</span></div>
+    <div class="stat card"><strong>{totals.flashcards}</strong><span>3D Bilgi Kartı</span></div>
+  </section>
+
+  <!-- 4 FLAGSHIP PLATFORMS -->
+  <section id="platformlar" class="container sec">
+    <div class="section-head">
+      <div>
+        <h2>🌌 4 Kardeş Bilim Platformu</h2>
+        <p>Her biri aynı kaliteli öğrenme motoru, karanlık mod, çevrimdışı PWA desteği ve sıfır reklam ilkesiyle inşa edildi.</p>
+      </div>
+    </div>
+
+    <div class="platform-grid">
+      {sites.map((s) => (
+        <article class="pcard card" style={`--pc:${s.color};--pa:${s.accent}`}>
+          <div class="pcard-top">
+            <span class="pcard-ico">{s.icon}</span>
+            <div>
+              <h3>{s.name}</h3>
+              <span class="pcard-counts">{s.unitCount} Ünite · {s.lessonCount} Ders · {s.simCount} Sim</span>
+            </div>
+          </div>
+
+          <p class="pcard-tag">{s.tagline}</p>
+
+          <div class="pcard-prog">
+            <div class="pcard-prog-head">
+              <span>İlerlemen</span>
+              <strong data-prog-text={s.lsPrefix}>0 / {s.lessonCount} ders</strong>
+            </div>
+            <div class="pbar"><div class="pbar-fill" data-prog-bar={s.lsPrefix} style="width:0%"></div></div>
+          </div>
+
+          <div class="pcard-links">
+            <a class="btn pcard-main" href={siteUrl(s, '/')} target="_blank" rel="noopener">Platforma Git →</a>
+            <div class="pcard-sublinks">
+              <a href={siteUrl(s, '/konular/')} target="_blank" rel="noopener">📚 Üniteler</a>
+              <a href={siteUrl(s, '/simulasyonlar/')} target="_blank" rel="noopener">🔬 Simülasyonlar</a>
+              <a href={siteUrl(s, '/sinav/')} target="_blank" rel="noopener">🎯 SAT Sınav</a>
+              <a href={siteUrl(s, '/araclar/')} target="_blank" rel="noopener">🧮 Araçlar</a>
+              <a href={siteUrl(s, '/kartlar/')} target="_blank" rel="noopener">🃏 Kartlar</a>
+              <a href={siteUrl(s, '/formuller/')} target="_blank" rel="noopener">📋 Formüller</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- LIVE UNIFIED PROGRESS HUB -->
+  <section class="container sec">
+    <div class="progress-hub card" data-total-lessons={totals.lessons}>
+      <div class="ph-left">
+        <span class="badge">📊 Birleşik İlerleme Paneli</span>
+        <h2>Tüm 4 Sitedeki İlerlemen Tek Yerde</h2>
+        <p id="ph-msg">
+          Açık Fizik, Kimya, Matematik ve Biyoloji aynı tarayıcı hafızasını paylaşır. Tamamladığın dersler, günlük serin ve en yüksek SAT sınav puanın burada otomatik görünür.
+        </p>
+      </div>
+      <div class="ph-metrics">
+        <div class="ph-box">
+          <strong id="ph-done">0 / {totals.lessons}</strong>
+          <span>Tamamlanan Ders</span>
+        </div>
+        <div class="ph-box">
+          <strong id="ph-streak">0 gün</strong>
+          <span>En Uzun Seri 🔥</span>
+        </div>
+        <div class="ph-box">
+          <strong id="ph-sat">—</strong>
+          <span>En Yüksek SAT Puanı</span>
+        </div>
+        <div class="ph-box">
+          <strong id="ph-exams">0</strong>
+          <span>Çözülen Deneme</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED ECOSYSTEM TOOLS -->
+  <section class="container sec">
+    <div class="section-head">
+      <div>
+        <h2>🛠️ Her Platformda Seni Bekleyen 4 Güçlü Araç</h2>
+        <p>Sadece ders okumak yetmez — her ünitede etkileşimli deney, prosedürel sınav ve hızlı tekrar araçları elinin altında.</p>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="fbox card">
+        <span class="fbox-ico">🔬</span>
+        <h3>303 Canlı Canvas Simülasyonu</h3>
+        <p>Sürgüleri kaydır, parametreleri boz ve fiziksel/biyolojik/kimyasal tepkileri anında gör. Her simülasyon 3 adımlı rehberli deney içerir.</p>
+      </div>
+      <div class="fbox card">
+        <span class="fbox-ico">🎯</span>
+        <h3>SAT-Tarzı Adaptif Sınav Motoru</h3>
+        <p>Her oturumda yeni sayılarla üretilen sınırsız soru, 100 dinamik SVG diyagram, çeldirici tanı notları ve arkadaşlarınla paylaşılabilir sınav kodu.</p>
+      </div>
+      <div class="fbox card">
+        <span class="fbox-ico">🧮</span>
+        <h3>24 Hesaplama Aracı & 16 Çözücü</h3>
+        <p>Birim çevirici, DNA→mRNA çevirici, pH/molarite hesaplayıcı, türev/integral adım adım çözücü ve Punnett karesi tek tıkla yanında.</p>
+      </div>
+      <div class="fbox card">
+        <span class="fbox-ico">🃏</span>
+        <h3>300 3D Kart & 100 Formül Kağıdı</h3>
+        <p>Sınav öncesi klavye kısayollu 3D çevirmeli kartlarla hızlı tekrar yap; tüm formülleri tek tıkla yazdır veya PDF kaydet.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const meta: { prefix: string; total: number }[] = [
+    { prefix: 'af', total: 78 },
+    { prefix: 'ak', total: 75 },
+    { prefix: 'am', total: 75 },
+    { prefix: 'ab', total: 75 },
+  ];
+
+  let totalDone = 0;
+  let maxStreak = 0;
+  let totalExams = 0;
+  let bestSat = 0;
+
+  for (const m of meta) {
+    let doneCount = 0;
+    try {
+      const raw = localStorage.getItem(`${m.prefix}-progress`);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) doneCount = parsed.length;
+        else if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.completed)) doneCount = parsed.completed.length;
+          else doneCount = Object.values(parsed).filter(Boolean).length;
+        }
+      }
+    } catch {}
+
+    try {
+      const sRaw = localStorage.getItem(`${m.prefix}-streak`);
+      if (sRaw) {
+        const sObj = JSON.parse(sRaw);
+        const val = typeof sObj === 'number' ? sObj : Number(sObj?.count || sObj?.streak || 0);
+        if (val > maxStreak) maxStreak = val;
+      }
+    } catch {}
+
+    try {
+      const eRaw = localStorage.getItem(`${m.prefix}-exam-history`);
+      if (eRaw) {
+        const hist = JSON.parse(eRaw);
+        if (Array.isArray(hist)) {
+          totalExams += hist.length;
+          for (const h of hist) {
+            const sc = Number(h?.sat || h?.score || 0);
+            if (sc > bestSat) bestSat = sc;
+          }
+        }
+      }
+    } catch {}
+
+    totalDone += doneCount;
+    const pct = Math.min(100, Math.round((doneCount / m.total) * 100));
+    const txtEl = document.querySelector(`[data-prog-text="${m.prefix}"]`);
+    const barEl = document.querySelector<HTMLElement>(`[data-prog-bar="${m.prefix}"]`);
+    if (txtEl) txtEl.textContent = `${doneCount} / ${m.total} ders (%${pct})`;
+    if (barEl) barEl.style.width = `${pct}%`;
+  }
+
+  const hub = document.querySelector<HTMLElement>('.progress-hub');
+  const grandTotal = Number(hub?.dataset.totalLessons || 303);
+  const doneEl = document.getElementById('ph-done');
+  const streakEl = document.getElementById('ph-streak');
+  const satEl = document.getElementById('ph-sat');
+  const examsEl = document.getElementById('ph-exams');
+  if (doneEl) doneEl.textContent = `${totalDone} / ${grandTotal}`;
+  if (streakEl) streakEl.textContent = `${maxStreak} gün`;
+  if (satEl) satEl.textContent = bestSat > 0 ? `${bestSat} / 800` : '—';
+  if (examsEl) examsEl.textContent = String(totalExams);
+</script>
+
+<style>
+  .hero { padding: 3.2rem 0 2rem; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.2rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0.7rem 0 1rem;
+  }
+  .grad {
+    background: linear-gradient(120deg, #2563eb, #0ca678, #e64980);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead { color: var(--text-muted); font-size: 1.06rem; margin: 0 0 1.25rem; max-width: 580px; }
+  .hero-search {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.78rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.92rem;
+  }
+  .hero-search:hover { border-color: var(--primary); color: var(--text); }
+  .hero-search span:nth-child(2) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-search kbd {
+    font-size: 0.75rem;
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+  .stat { padding: 1rem 0.8rem; text-align: center; }
+  .stat strong { display: block; font-size: 1.65rem; letter-spacing: -0.02em; color: var(--primary); }
+  .stat span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+
+  .sec { margin-top: 3.5rem; }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .pcard {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 4px solid var(--pc);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .pcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .pcard-top { display: flex; align-items: center; gap: 0.9rem; }
+  .pcard-ico {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 1.65rem;
+    background: color-mix(in srgb, var(--pc) 14%, transparent);
+    flex-shrink: 0;
+  }
+  .pcard-top h3 { margin: 0; font-size: 1.32rem; letter-spacing: -0.02em; }
+  .pcard-counts { font-size: 0.82rem; font-weight: 700; color: var(--pc); }
+  .pcard-tag { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+  .pcard-prog-head {
+    display: flex; justify-content: space-between; font-size: 0.8rem;
+    color: var(--text-muted); margin-bottom: 0.35rem;
+  }
+  .pbar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .pbar-fill { height: 100%; border-radius: 999px; background: var(--pc); transition: width 0.5s ease; }
+
+  .pcard-links { display: flex; flex-direction: column; gap: 0.7rem; margin-top: auto; }
+  .pcard-main { background: var(--pc); width: 100%; }
+  .pcard-sublinks {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .pcard-sublinks a {
+    font-size: 0.78rem; font-weight: 600; text-decoration: none;
+    padding: 0.28rem 0.6rem; border-radius: 8px;
+    background: var(--surface-2); color: var(--text-muted);
+    transition: background 0.12s, color 0.12s;
+  }
+  .pcard-sublinks a:hover { background: color-mix(in srgb, var(--pc) 16%, transparent); color: var(--pc); }
+
+  .progress-hub {
+    padding: 1.8rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1.3fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  }
+  .ph-left h2 { margin: 0.55rem 0 0.45rem; font-size: 1.45rem; }
+  .ph-left p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+  .ph-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  .ph-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .ph-box strong { display: block; font-size: 1.45rem; color: var(--primary); }
+  .ph-box span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .fbox { padding: 1.35rem; }
+  .fbox-ico { font-size: 1.7rem; display: block; margin-bottom: 0.6rem; }
+  .fbox h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+  .fbox p { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .progress-hub { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(3, 1fr); }
+    .platform-grid { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: 1fr; }
+  }
+</style>

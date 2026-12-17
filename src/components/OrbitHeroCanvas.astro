@@ -1,0 +1,170 @@
+---
+import { sites } from '../data/catalog';
+---
+
+<div class="orbit-wrap card" data-sites={JSON.stringify(sites.map((s) => ({ name: s.name, icon: s.icon, color: s.color, url: s.baseUrl + '/', lessons: s.lessonCount })))}>
+  <canvas id="ab-orbit-canvas" aria-label="Açık Bilim 4 platform yörünge görselleştirmesi"></canvas>
+  <div class="orbit-hint">Yörüngedeki herhangi bir disipline tıkla ve doğrudan aç</div>
+</div>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('.orbit-wrap');
+  const canvas = document.getElementById('ab-orbit-canvas') as HTMLCanvasElement | null;
+  if (wrap && canvas) {
+    type NodeSite = { name: string; icon: string; color: string; url: string; lessons: number };
+    const nodes: NodeSite[] = JSON.parse(wrap.dataset.sites || '[]');
+    const ctx = canvas.getContext('2d')!;
+    let W = 440, H = 360, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let t = 0;
+    let hoverIdx = -1;
+    let nodePos: { x: number; y: number; r: number }[] = [];
+
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
+      W = Math.max(280, Math.floor(rect.width));
+      H = 360;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
+    };
+    resize();
+    new ResizeObserver(resize).observe(wrap);
+
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+    const draw = () => {
+      t += 0.008;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const dark = isDark();
+      const cx = W / 2;
+      const cy = H / 2 - 6;
+      const rx = Math.min(W * 0.36, 152);
+      const ry = Math.min(H * 0.34, 118);
+
+      // Subtle radial glow
+      const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, rx * 1.35);
+      glow.addColorStop(0, dark ? 'rgba(59,130,246,0.22)' : 'rgba(37,99,235,0.12)');
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Orbit rings
+      ctx.strokeStyle = dark ? 'rgba(148,163,184,0.22)' : 'rgba(100,116,139,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Inner ring
+      ctx.strokeStyle = dark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.14)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.56, ry * 0.56, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Compute node positions
+      nodePos = nodes.map((_, i) => {
+        const a = t + (i * Math.PI) / 2 - Math.PI / 4;
+        return {
+          x: cx + Math.cos(a) * rx,
+          y: cy + Math.sin(a) * ry,
+          r: hoverIdx === i ? 34 : 30,
+        };
+      });
+
+      // Connecting filaments
+      nodePos.forEach((p, i) => {
+        ctx.strokeStyle = nodes[i].color + (hoverIdx === i ? 'aa' : '44');
+        ctx.lineWidth = hoverIdx === i ? 2.6 : 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      // Center core
+      const coreGrad = ctx.createLinearGradient(cx - 34, cy - 34, cx + 34, cy + 34);
+      coreGrad.addColorStop(0, '#2563eb');
+      coreGrad.addColorStop(1, '#0ca678');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 20px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌌', cx, cy - 7);
+      ctx.font = '800 10.5px system-ui';
+      ctx.fillText('AÇIK BİLİM', cx, cy + 12);
+
+      // Orbiting discipline nodes
+      nodePos.forEach((p, i) => {
+        const n = nodes[i];
+        ctx.save();
+        ctx.shadowColor = n.color + '55';
+        ctx.shadowBlur = hoverIdx === i ? 18 : 10;
+        ctx.fillStyle = dark ? '#111827' : '#ffffff';
+        ctx.strokeStyle = n.color;
+        ctx.lineWidth = hoverIdx === i ? 3.2 : 2.4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.font = '20px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.icon, p.x, p.y - 6);
+
+        ctx.fillStyle = dark ? '#f1f5f9' : '#0f172a';
+        ctx.font = '700 10px system-ui';
+        ctx.fillText(n.name.replace('Açık ', ''), p.x, p.y + 13);
+      });
+
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+
+    const hitTest = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      return nodePos.findIndex((p) => Math.hypot(x - p.x, y - p.y) <= p.r + 4);
+    };
+
+    canvas.addEventListener('mousemove', (e) => {
+      hoverIdx = hitTest(e);
+      canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'default';
+    });
+    canvas.addEventListener('mouseleave', () => { hoverIdx = -1; });
+    canvas.addEventListener('click', (e) => {
+      const idx = hitTest(e);
+      if (idx >= 0) window.open(nodes[idx].url, '_blank', 'noopener');
+    });
+  }
+</script>
+
+<style>
+  .orbit-wrap {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(145deg, var(--surface), var(--surface-2));
+  }
+  canvas { display: block; }
+  .orbit-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 0 0.75rem 0.75rem;
+    text-align: center;
+  }
+</style>

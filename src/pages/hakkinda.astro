@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { totals } from '../data/catalog';
+import { GITHUB_REPO, GITHUB_ORG } from '../utils/paths';
+---
+
+<BaseLayout title="Hakkında & Manifesto" description="Açık Bilim projesinin amacı, açık kaynaklı eğitim felsefesi ve teknik mimarisi.">
+  <article class="container about-wrap">
+    <span class="badge">💡 Açık Bilim Manifestosu</span>
+    <h1>Nitelikli Bilim Eğitimi Herkesin Ücretsiz Hakkıdır.</h1>
+    <p class="lead">
+      <strong>Açık Bilim</strong>, Türkiye’deki lise ve üniversite öğrencilerinin temel bilimleri ezberlemeden, görsel deneyler yaparak ve sezgisel bir Türkçe anlatımla öğrenmesi için geliştirilmiş %100 ücretsiz ve açık kaynaklı bir eğitim ekosistemidir.
+    </p>
+
+    <div class="about-grid">
+      <div class="card abox">
+        <h2>🌱 Neden Açık Bilim?</h2>
+        <p>
+          Kaliteli Türkçe fen ve matematik kaynakları çoğu zaman ücretli duvarların arkasında ya da sadece kuru formül ezberine dayalı oluyor. Açık Bilim’de her ders, o kavramı canlı olarak deneyimleyebileceğin bir HTML5 Canvas laboratuvarı, çözümlü örnekler ve anında geri bildirimli sorularla birlikte gelir.
+        </p>
+      </div>
+
+      <div class="card abox">
+        <h2>🔒 Gizlilik ve Sıfır Reklam</h2>
+        <p>
+          Hiçbir Açık Bilim platformunda reklam, takip çerezi, üyelik zorunluluğu veya sunucu veritabanı yoktur. İlerlemen, günlük serin ve sınav geçmişin yalnızca kendi tarayıcında (<code>localStorage</code>) saklanır ve çevrimdışı (PWA) olarak çalışır.
+        </p>
+      </div>
+
+      <div class="card abox">
+        <h2>📊 Ekosistemin Güncel Ölçeği</h2>
+        <ul>
+          <li><strong>{totals.sites} Tam Platform:</strong> Açık Fizik, Açık Kimya, Açık Matematik, Açık Biyoloji</li>
+          <li><strong>{totals.units} Kapsamlı Ünite</strong> ve <strong>{totals.lessons} Derin Ders</strong></li>
+          <li><strong>{totals.sims} Etkileşimli HTML5 Canvas Simülasyonu</strong></li>
+          <li><strong>{totals.generators} Prosedürel SAT Soru Üreticisi</strong> ve <strong>{totals.flashcards} 3D Bilgi Kartı</strong></li>
+        </ul>
+      </div>
+
+      <div class="card abox">
+        <h2>🤝 Katkıda Bulun</h2>
+        <p>
+          Tüm projeler <strong>MIT Lisansı</strong> ile GitHub üzerinde açık kaynak olarak yayınlanır. Hata bildirmek, yeni ders veya simülasyon önermek ya da kendi kardeş platformunu oluşturmak için GitHub depolarımızı ziyaret edebilirsin.
+        </p>
+        <div class="act-row">
+          <a class="btn" href={GITHUB_REPO} target="_blank" rel="noopener">⭐ Açık Bilim Deposu</a>
+          <a class="btn btn-outline" href={GITHUB_ORG} target="_blank" rel="noopener">Tüm Depolar (MeTheHan)</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about-wrap { max-width: 960px; padding-top: 2.2rem; }
+  h1 { margin: 0.5rem 0 0.7rem; font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.02em; }
+  .lead { font-size: 1.06rem; color: var(--text-muted); margin: 0 0 1.8rem; }
+  .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .abox { padding: 1.4rem; }
+  .abox h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+  .abox p, .abox li { color: var(--text-muted); font-size: 0.94rem; }
+  .abox ul { padding-left: 1.2rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+  .act-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+</style>

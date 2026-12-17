@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sites, siteUrl } from '../data/catalog';
+
+const tracks = [
+  {
+    badge: '🎯 Lise Temel · TYT',
+    title: 'TYT Fen Bilimleri & Temel Matematik',
+    desc: '9. ve 10. sınıfın çekirdek kavramlarını sıfırdan, bol görsel deney ve temel testlerle sağlamlaştır.',
+    color: '#2563eb',
+    links: [
+      { label: '⚡ Fizik: Hareket, Kuvvet, Enerji, Optik', href: 'https://methehan.github.io/acik-fizik/konular/' },
+      { label: '🧪 Kimya: Atom, Bağlar, Mol, Asit-Baz', href: 'https://methehan.github.io/acik-kimya/konular/' },
+      { label: '📐 Matematik: Sayılar, Denklemler, Fonksiyonlar, Geometri', href: 'https://methehan.github.io/acik-matematik/konular/' },
+      { label: '🧬 Biyoloji: Biyomoleküller, Hücre, Mitoz-Mayoz, Kalıtım', href: 'https://methehan.github.io/acik-biyoloji/konular/' },
+    ],
+  },
+  {
+    badge: '🚀 Lise İleri · AYT Sayısal',
+    title: 'AYT Sayısal & Sınav Mühendisliği',
+    desc: '11. ve 12. sınıfın derin konularını simülasyonlarla kavra, SAT-tarzı adaptif denemelerle hız ve doğruluk kazan.',
+    color: '#0ca678',
+    links: [
+      { label: '⚡ Fizik: Elektromanyetizma, Dalgalar, Modern Fizik', href: 'https://methehan.github.io/acik-fizik/konular/' },
+      { label: '🧪 Kimya: Gazlar, Hız, Denge, Elektrokimya, Organik', href: 'https://methehan.github.io/acik-kimya/konular/' },
+      { label: '📐 Matematik: Trigonometri, Logaritma, Limit, Türev, İntegral', href: 'https://methehan.github.io/acik-matematik/konular/' },
+      { label: '🧬 Biyoloji: Solunum, Fotosentez, DNA/CRISPR, İnsan Fizyolojisi', href: 'https://methehan.github.io/acik-biyoloji/konular/' },
+    ],
+  },
+  {
+    badge: '🎓 Üniversite 1. & 2. Sınıf',
+    title: 'Üniversite Temel Bilimler & Mühendislik',
+    desc: 'Mühendislik, Tıp ve Fen fakültelerinin ilk yıllarındaki ağır dersler için sezgisel Türkçe köprü.',
+    color: '#7048e8',
+    links: [
+      { label: '⚡ Fizik: Termodinamik, Rölativite, Kuantum Mekaniği', href: 'https://methehan.github.io/acik-fizik/konular/' },
+      { label: '🧪 Kimya: Kuantum Kimyası, Spektroskopi, Biyokimya', href: 'https://methehan.github.io/acik-kimya/konular/' },
+      { label: '📐 Matematik: Lineer Cebir, Çok Değişkenli Kalkülüs, Diferansiyel, Fourier', href: 'https://methehan.github.io/acik-matematik/konular/' },
+      { label: '🧬 Biyoloji: Moleküler Genetik, Sistem Biyolojisi, Nörobilim', href: 'https://methehan.github.io/acik-biyoloji/konular/' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Çalışma Rotaları & SAT Sınav Merkezi" description="TYT, AYT ve Üniversite temel bilimleri için önerilen Açık Bilim çalışma rotaları ve 4 platformun SAT-tarzı sınav merkezi.">
+  <div class="container page-wrap">
+    <div class="section-head">
+      <div>
+        <span class="badge">🎯 Rehberli Yol Haritası</span>
+        <h1>Hedefine Göre Çalışma Rotanı Seç</h1>
+        <p>Nereden başlayacağını bilmiyorsan seviyene uygun rotayı izle; ardından SAT-tarzı adaptif sınav motorlarıyla kendini ölç.</p>
+      </div>
+    </div>
+
+    <div class="track-grid">
+      {tracks.map((t) => (
+        <article class="tcard card" style={`--tc:${t.color}`}>
+          <span class="tbadge">{t.badge}</span>
+          <h2>{t.title}</h2>
+          <p>{t.desc}</p>
+          <ul class="tlist">
+            {t.links.map((l) => (
+              <li><a href={l.href} target="_blank" rel="noopener">{l.label} <span>→</span></a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <section class="exam-sec">
+      <div class="section-head">
+        <div>
+          <h2>🏆 4 Platformda SAT-Tarzı Adaptif Sınav Merkezi</h2>
+          <p>Toplam 300 prosedürel soru üreticisi ve 100 dinamik SVG diyagram ile her açılışta yepyeni deneme sınavları (200–800 puan).</p>
+        </div>
+      </div>
+
+      <div class="exam-grid">
+        {sites.map((s) => (
+          <a class="ecard card" href={siteUrl(s, '/sinav/')} target="_blank" rel="noopener" style={`--ec:${s.color}`}>
+            <span class="eico">{s.icon}</span>
+            <h3>{s.name} Sınavı</h3>
+            <p>75 prosedürel üretici · 25 SVG diyagram · Adaptif zorluk</p>
+            <strong class="ebtn">Denemeye Başla →</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: 2.2rem; }
+  h1 { margin: 0.45rem 0 0.35rem; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; }
+  .track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .tcard { padding: 1.5rem; border-top: 4px solid var(--tc); display: flex; flex-direction: column; gap: 0.65rem; }
+  .tbadge {
+    align-self: flex-start; font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.65rem;
+    border-radius: 999px; background: color-mix(in srgb, var(--tc) 14%, transparent); color: var(--tc);
+  }
+  .tcard h2 { margin: 0; font-size: 1.2rem; }
+  .tcard p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .tlist { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .tlist a {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--surface-2);
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  }
+  .tlist a:hover { background: color-mix(in srgb, var(--tc) 14%, transparent); color: var(--tc); }
+
+  .exam-sec { margin-top: 3.5rem; }
+  .exam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .ecard {
+    padding: 1.35rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem;
+    border-bottom: 4px solid var(--ec); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ecard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .eico { font-size: 1.8rem; }
+  .ecard h3 { margin: 0; font-size: 1.08rem; }
+  .ecard p { margin: 0; font-size: 0.84rem; color: var(--text-muted); flex: 1; }
+  .ebtn { color: var(--ec); font-size: 0.9rem; margin-top: 0.3rem; }
+
+  @media (max-width: 960px) {
+    .track-grid { grid-template-columns: 1fr; }
+    .exam-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .exam-grid { grid-template-columns: 1fr; }
+  }
+</style>

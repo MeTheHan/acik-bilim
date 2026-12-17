@@ -1,0 +1,232 @@
+---
+import { url } from '../utils/paths';
+---
+
+<dialog id="ab-search-modal" class="search-modal" data-index={url('/search-index.json')}>
+  <div class="sm-box">
+    <div class="sm-top">
+      <span class="sm-ico" aria-hidden="true">🔍</span>
+      <input
+        id="sm-input"
+        type="search"
+        placeholder="4 platformda ara: DNA, türev, Newton, asit, ozmoz, CRISPR..."
+        autocomplete="off"
+      />
+      <button id="sm-close" class="sm-esc" type="button" aria-label="Kapat">ESC</button>
+    </div>
+
+    <div class="sm-filters" id="sm-filters">
+      <button type="button" class="sm-chip active" data-k="all">Tümü</button>
+      <button type="button" class="sm-chip" data-k="fizik">⚡ Fizik</button>
+      <button type="button" class="sm-chip" data-k="kimya">🧪 Kimya</button>
+      <button type="button" class="sm-chip" data-k="matematik">📐 Matematik</button>
+      <button type="button" class="sm-chip" data-k="biyoloji">🧬 Biyoloji</button>
+    </div>
+
+    <div id="sm-results" class="sm-results">
+      <p class="sm-empty">100 ünite, 303 ders ve 303 simülasyon içinde anında ara…</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type Item = { t: 'u' | 'l' | 's'; k: string; site: string; icon: string; color: string; title: string; sub: string; href: string };
+  const dlg = document.getElementById('ab-search-modal') as HTMLDialogElement | null;
+  const input = document.getElementById('sm-input') as HTMLInputElement | null;
+  const results = document.getElementById('sm-results') as HTMLElement | null;
+  const closeBtn = document.getElementById('sm-close');
+
+  let index: Item[] | null = null;
+  let activeKey = 'all';
+
+  const norm = (s: string) =>
+    s.toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+      .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c');
+
+  async function ensureIndex() {
+    if (index || !dlg) return;
+    try {
+      const res = await fetch(dlg.dataset.index || '/search-index.json');
+      index = await res.json();
+    } catch {
+      index = [];
+    }
+  }
+
+  function render() {
+    if (!results || !input) return;
+    const q = norm(input.value.trim());
+    if (!index) {
+      results.innerHTML = '<p class="sm-empty">Dizin yükleniyor…</p>';
+      return;
+    }
+    const pool = activeKey === 'all' ? index : index.filter((x) => x.k === activeKey);
+    const matches = q
+      ? pool.filter((x) => norm(x.title).includes(q) || norm(x.sub).includes(q)).slice(0, 30)
+      : pool.filter((x) => x.t === 'u').slice(0, 16);
+
+    if (!matches.length) {
+      results.innerHTML = `<p class="sm-empty">"${input.value}" için sonuç bulunamadı.</p>`;
+      return;
+    }
+
+    const typeLabel = { u: 'Ünite', l: 'Ders', s: 'Simülasyon' };
+    results.innerHTML = matches
+      .map(
+        (m) => `
+        <a class="sm-item" href="${m.href}">
+          <span class="sm-item-ico" style="background:${m.color}18;color:${m.color}">${m.icon}</span>
+          <span class="sm-item-body">
+            <strong>${m.title}</strong>
+            <small>${m.sub}</small>
+          </span>
+          <span class="sm-tag">${typeLabel[m.t]}</span>
+        </a>`,
+      )
+      .join('');
+  }
+
+  async function openSearch(prefill = '') {
+    if (!dlg || !input) return;
+    if (!dlg.open) dlg.showModal();
+    if (prefill) input.value = prefill;
+    input.focus();
+    await ensureIndex();
+    render();
+  }
+
+  (window as any).__openPortalSearch = openSearch;
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', () => openSearch());
+  });
+  closeBtn?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+  input?.addEventListener('input', render);
+
+  document.querySelectorAll<HTMLButtonElement>('#sm-filters .sm-chip').forEach((ch) => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('#sm-filters .sm-chip').forEach((x) => x.classList.remove('active'));
+      ch.classList.add('active');
+      activeKey = ch.dataset.k || 'all';
+      render();
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+</script>
+
+<style>
+  .search-modal {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 680px;
+    width: calc(100% - 1.5rem);
+    margin: 7vh auto auto;
+    color: var(--text);
+  }
+  .search-modal::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(5px);
+  }
+  .sm-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .sm-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sm-ico { font-size: 1.1rem; }
+  .sm-top input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+  .sm-esc {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 7px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sm-filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .sm-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sm-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sm-results {
+    max-height: 56vh;
+    overflow-y: auto;
+    padding: 0.5rem;
+  }
+  .sm-empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem 1rem;
+    margin: 0;
+    font-size: 0.94rem;
+  }
+  :global(.sm-item) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.12s;
+  }
+  :global(.sm-item:hover) { background: var(--surface-2); }
+  :global(.sm-item-ico) {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  :global(.sm-item-body) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  :global(.sm-item-body strong) { font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(.sm-item-body small) { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(.sm-tag) {
+    font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem;
+    border-radius: 999px; background: var(--surface-2); color: var(--text-muted); flex-shrink: 0;
+  }
+</style>

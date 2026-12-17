@@ -1,0 +1,250 @@
+---
+import '../styles/global.css';
+import PortalSearch from '../components/PortalSearch.astro';
+import { SITE_NAME, GITHUB_REPO, url } from '../utils/paths';
+import { sites } from '../data/catalog';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Açık Bilim — Açık Fizik, Açık Kimya, Açık Matematik ve Açık Biyoloji için ücretsiz, etkileşimli Türkçe bilim ana portalı.',
+} = Astro.props;
+
+const current = Astro.url.pathname;
+const isActive = (p: string) => current.endsWith(p) || (p === '/' && (current === '/' || current.endsWith('/acik-bilim/') || current.endsWith('/acik-bilim')));
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {SITE_NAME}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} — ${SITE_NAME}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <meta name="theme-color" content="#2563eb" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('ab-portal-theme') || localStorage.getItem('af-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href={url('/')}>
+          <span class="brand-mark" aria-hidden="true">🌌</span>
+          <span>
+            <strong>Açık Bilim</strong>
+            <small>Türkiye’nin Açık Bilim Portalı</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Ana menü">
+          <a href={url('/')} class:list={{ active: isActive('/') }}>Ana Sayfa</a>
+          <a href={url('/kesfet/')} class:list={{ active: isActive('/kesfet/') }}>100 Ünite & 303 Sim</a>
+          <a href={url('/yol-haritasi/')} class:list={{ active: isActive('/yol-haritasi/') }}>Çalışma Rotaları</a>
+          <a href={url('/hakkinda/')} class:list={{ active: isActive('/hakkinda/') }}>Hakkında</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="search-btn" data-open-search aria-label="4 platformda ara">
+            <span>🔍</span>
+            <span class="search-lbl">Ara…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Temayı değiştir" title="Açık / Koyu Tema">
+            <span id="theme-ico">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container foot-grid">
+        <div>
+          <div class="foot-brand">🌌 <strong>Açık Bilim</strong></div>
+          <p class="foot-desc">
+            Lise (TYT/AYT) ve Üniversite temel bilimleri için %100 ücretsiz, reklamsız, açık kaynaklı ve etkileşimli Türkçe öğrenme ekosistemi.
+          </p>
+          <p class="foot-meta">
+            MIT Lisansı · <a href={GITHUB_REPO} target="_blank" rel="noopener">GitHub Kaynak Kodu</a>
+          </p>
+        </div>
+
+        <div>
+          <h3>4 Kardeş Platform</h3>
+          <ul class="foot-list">
+            {sites.map((s) => (
+              <li>
+                <a href={s.baseUrl + '/'} target="_blank" rel="noopener">
+                  {s.icon} {s.name} <small>({s.unitCount} Ünite · {s.lessonCount} Ders)</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Portal Hızlı Bağlantılar</h3>
+          <ul class="foot-list">
+            <li><a href={url('/kesfet/')}>🗺️ 100 Ünite & 303 Simülasyon Kataloğu</a></li>
+            <li><a href={url('/yol-haritasi/')}>🎯 TYT / AYT / Üniversite Rotaları</a></li>
+            <li><a href={url('/hakkinda/')}>💡 Açık Bilim Manifestosu</a></li>
+            <li><a href={GITHUB_REPO} target="_blank" rel="noopener">⭐ GitHub’da Yıldızla</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <PortalSearch />
+
+    <script is:inline define:vars={{ swUrl: url('/sw.js') }}>
+      const btn = document.getElementById('theme-toggle');
+      const ico = document.getElementById('theme-ico');
+      const syncIco = () => {
+        if (ico) ico.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
+      };
+      syncIco();
+      btn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('ab-portal-theme', next);
+        localStorage.setItem('af-theme', next);
+        syncIco();
+        window.dispatchEvent(new CustomEvent('portal-theme-change', { detail: next }));
+      });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 66px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    background: linear-gradient(135deg, #2563eb, #0ca678);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  .brand strong { display: block; font-size: 1.05rem; line-height: 1.15; letter-spacing: -0.02em; }
+  .brand small { display: block; font-size: 0.72rem; color: var(--text-muted); }
+
+  .nav-links { display: flex; align-items: center; gap: 0.25rem; }
+  .nav-links a {
+    padding: 0.45rem 0.78rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .search-btn:hover { border-color: var(--primary); color: var(--text); }
+  .search-btn kbd {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .site-footer {
+    margin-top: 4.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 3rem 0;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .foot-brand { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .foot-desc { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 0.8rem; max-width: 380px; }
+  .foot-meta { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+  .foot-meta a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .foot-grid h3 { margin: 0 0 0.75rem; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .foot-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .foot-list a { text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--text); }
+  .foot-list a:hover { color: var(--primary); }
+  .foot-list small { color: var(--text-muted); font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .search-lbl, .search-btn kbd { display: none; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+</style>
