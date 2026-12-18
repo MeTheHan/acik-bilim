@@ -1,44 +1,91 @@
-# 🌌 Açık Bilim — Türkiye'nin Ücretsiz, Etkileşimli Bilim Ana Portalı
+<div align="center">
 
-[![Canlı Portal](https://img.shields.io/badge/Canlı_Portal-GitHub_Pages-2563eb?style=for-the-badge&logo=github)](https://methehan.github.io/acik-bilim/)
-[![Platformlar](https://img.shields.io/badge/Platform-4_Bilim_Dalı-0ca678?style=for-the-badge)](https://methehan.github.io/acik-bilim/)
-[![Ünite & Ders](https://img.shields.io/badge/Müfredat-100_Ünite_·_303_Ders-7048e8?style=for-the-badge)](https://methehan.github.io/acik-bilim/kesfet/)
-[![Simülasyon](https://img.shields.io/badge/Laboratuvar-303_Canvas_Sim-e64980?style=for-the-badge)](https://methehan.github.io/acik-bilim/kesfet/)
-[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-f59f00?style=for-the-badge)](LICENSE)
+<a href="https://methehan.github.io/acik-bilim/">
+  <img src="./assets/hero-banner.svg" alt="Açık Bilim — Türkiye'nin Ücretsiz Etkileşimli Bilim Ana Portalı" width="100%" />
+</a>
 
-> **Açık Fizik, Açık Kimya, Açık Matematik ve Açık Biyoloji'yi tek çatı altında birleştiren açık kaynaklı ana portal.**
+<br /><br />
 
-🔗 **Canlı Portal:** **[https://methehan.github.io/acik-bilim/](https://methehan.github.io/acik-bilim/)**
+[![Canlı Portal](https://img.shields.io/badge/🚀_Canlı_Portal-methehan.github.io/acik--bilim-2563eb?style=for-the-badge)](https://methehan.github.io/acik-bilim/)
+[![Platformlar](https://img.shields.io/badge/🌌_Platform-4_Bilim_Dalı-0ca678?style=for-the-badge)](#-ekosistemdeki-4-kardeş-platform)
+[![Ünite & Ders](https://img.shields.io/badge/📚_Müfredat-100_Ünite_·_303_Ders-7048e8?style=for-the-badge)](https://methehan.github.io/acik-bilim/kesfet/)
+[![Simülasyon](https://img.shields.io/badge/🔬_Laboratuvar-303_Canvas_Sim-e64980?style=for-the-badge)](https://methehan.github.io/acik-bilim/kesfet/)
+[![Lisans: MIT](https://img.shields.io/badge/📄_Lisans-MIT-f59f00?style=for-the-badge)](./LICENSE)
+
+<br />
+
+**Temel bilimleri ezberleyerek değil, deneyerek ve görerek öğren!**  
+Lise (**TYT / AYT**) ve Üniversite için **%100 ücretsiz, reklamsız, üyeliksiz, çevrimdışı (PWA)** Türkçe bilim ekosistemi.
+
+[🚀 Canlı Portalı Aç](https://methehan.github.io/acik-bilim/) · [🗺️ 100 Ünite & 303 Sim](https://methehan.github.io/acik-bilim/kesfet/) · [🎯 Çalışma Rotaları](https://methehan.github.io/acik-bilim/yol-haritasi/) · [💡 Manifesto](https://methehan.github.io/acik-bilim/hakkinda/)
+
+</div>
+
+---
+
+## 🎬 Canlı Simülasyon Ekosistemi Önizlemesi
+
+<div align="center">
+  <a href="https://methehan.github.io/acik-bilim/">
+    <img src="./assets/acik-bilim-showcase.gif" alt="Açık Bilim 4 Platform Canlı Simülasyon Önizlemesi" width="92%" />
+  </a>
+  <br />
+  <sub>⚡ Dalga Girişimi (Fizik) · 🧪 Bohr Atomu (Kimya) · 📐 Birim Çember → Sinüs (Matematik) · 🧬 3B DNA Çift Sarmalı (Biyoloji)</sub>
+</div>
 
 ---
 
 ## 🌐 Ekosistemdeki 4 Kardeş Platform
 
-| Platform | Ünite | Derin Ders | Canvas Simülasyon | SAT Soru Üreticisi | Canlı Adres |
+| Platform | Ünite | Derin Ders | Canvas Sim | SAT Üretici | Hızlı Erişim |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| ⚡ **Açık Fizik** | 25 | 78 | 78 | 75 | [methehan.github.io/acik-fizik](https://methehan.github.io/acik-fizik/) |
-| 🧪 **Açık Kimya** | 25 | 75 | 75 | 75 | [methehan.github.io/acik-kimya](https://methehan.github.io/acik-kimya/) |
-| 📐 **Açık Matematik** | 25 | 75 | 75 | 75 | [methehan.github.io/acik-matematik](https://methehan.github.io/acik-matematik/) |
-| 🧬 **Açık Biyoloji** | 25 | 75 | 75 | 75 | [methehan.github.io/acik-biyoloji](https://methehan.github.io/acik-biyoloji/) |
-| **TOPLAM** | **100** | **303** | **303** | **300** | **[Açık Bilim Portalı](https://methehan.github.io/acik-bilim/)** |
+| ⚡ **[Açık Fizik](https://methehan.github.io/acik-fizik/)** | **25** | **78** | **78** | **75** | [Dersler](https://methehan.github.io/acik-fizik/konular/) · [Sim](https://methehan.github.io/acik-fizik/simulasyonlar/) · [Sınav](https://methehan.github.io/acik-fizik/sinav/) · [Araçlar](https://methehan.github.io/acik-fizik/araclar/) |
+| 🧪 **[Açık Kimya](https://methehan.github.io/acik-kimya/)** | **25** | **75** | **75** | **75** | [Dersler](https://methehan.github.io/acik-kimya/konular/) · [Sim](https://methehan.github.io/acik-kimya/simulasyonlar/) · [Sınav](https://methehan.github.io/acik-kimya/sinav/) · [Araçlar](https://methehan.github.io/acik-kimya/araclar/) |
+| 📐 **[Açık Matematik](https://methehan.github.io/acik-matematik/)** | **25** | **75** | **75** | **75** | [Dersler](https://methehan.github.io/acik-matematik/konular/) · [Sim](https://methehan.github.io/acik-matematik/simulasyonlar/) · [Sınav](https://methehan.github.io/acik-matematik/sinav/) · [Araçlar](https://methehan.github.io/acik-matematik/araclar/) |
+| 🧬 **[Açık Biyoloji](https://methehan.github.io/acik-biyoloji/)** | **25** | **75** | **75** | **75** | [Dersler](https://methehan.github.io/acik-biyoloji/konular/) · [Sim](https://methehan.github.io/acik-biyoloji/simulasyonlar/) · [Sınav](https://methehan.github.io/acik-biyoloji/sinav/) · [Araçlar](https://methehan.github.io/acik-biyoloji/araclar/) |
+| **🌌 TOPLAM** | **100** | **303** | **303** | **300** | **[Açık Bilim Portalı →](https://methehan.github.io/acik-bilim/)** |
 
 ---
 
-## ✨ Portalın Özellikleri
+## 🧭 Ekosistem Mimarisi
 
-- **🌌 Etkileşimli Yörünge Hero Canvas'ı:** 4 bilim dalının canlı yörünge görselleştirmesi (tıklanabilir düğümler, açık/koyu tema uyumlu).
-- **🔍 4 Platformda Evrensel Arama (`Ctrl + K` / `/`):** 100 ünite, 303 ders ve 303 simülasyon (toplam 706 kayıt) içinde tek kutudan anında arama.
-- **📊 Canlı Birleşik İlerleme Paneli:** 4 platform aynı origin'i (`methehan.github.io`) paylaştığı için tamamladığın dersler (`303` üzerinden), günlük serin ve en yüksek SAT puanın portalda otomatik birleşir.
-- **🗺️ 100 Ünite & 303 Simülasyon Keşif Merkezi (`/kesfet`):** Disiplin filtreli ve canlı aramalı tam katalog.
-- **🎯 TYT / AYT / Üniversite Çalışma Rotaları (`/yol-haritasi`):** Seviyeye göre rehberli yol haritaları ve 4 SAT sınav merkezine tek tık erişim.
+```mermaid
+flowchart LR
+    P["🌌 Açık Bilim Ana Portalı<br/>(Ortak Arama · Birleşik İlerleme · Rotalar)"]
+    P --> F["⚡ Açık Fizik<br/>25 Ünite · 78 Sim"]
+    P --> K["🧪 Açık Kimya<br/>25 Ünite · 75 Sim"]
+    P --> M["📐 Açık Matematik<br/>25 Ünite · 75 Sim"]
+    P --> B["🧬 Açık Biyoloji<br/>25 Ünite · 75 Sim"]
+    F -. "af-progress" .-> LS[("🔒 Tarayıcı localStorage<br/>Sıfır Sunucu · %100 Gizlilik")]
+    K -. "ak-progress" .-> LS
+    M -. "am-progress" .-> LS
+    B -. "ab-progress" .-> LS
+    LS -. "Canlı Özet" .-> P
+```
 
 ---
 
-## 🌍 İleride Özel Alan Adı (Custom Domain) Bağlamak
+## ✨ Portalın Öne Çıkan Özellikleri
 
-Bu portal, ileride özel bir alan adı (ör. `acikbilim.org` veya `acikbilim.com`) aldığında **tek adımda geçiş** yapabilecek şekilde tasarlandı:
+| Özellik | Ne Sağlar? |
+| :--- | :--- |
+| 🌌 **Etkileşimli Yörünge Hero Canvas'ı** | 4 bilim dalının canlı yörünge görselleştirmesi — tıklanan düğme doğrudan o platformu açar. |
+| 🔍 **4 Platformda Evrensel Arama (`Ctrl + K` / `/`)** | 100 ünite, 303 ders ve 303 simülasyon (**706 kayıt**) içinde disiplin filtreli anlık arama. |
+| 📊 **Canlı Birleşik İlerleme Paneli** | 4 platform aynı origin'i (`methehan.github.io`) paylaştığı için tamamladığın dersler (`303` üzerinden), günlük serin ve en yüksek SAT puanın otomatik birleşir. |
+| 🗺️ **100 Ünite & 303 Simülasyon Keşif Merkezi** | `/kesfet` sayfasında tüm üniteleri ve Canvas laboratuvarlarını tek ekranda filtrele. |
+| 🎯 **TYT / AYT / Üniversite Çalışma Rotaları** | `/yol-haritasi` üzerinden seviyene göre rehberli rotalar ve 4 SAT sınav merkezine tek tık erişim. |
+| 📱 **Tam Mobil Uyum & Çevrimdışı PWA** | Açılır mobil menü çekmecesi, açık/koyu tema ve internet yokken bile çalışan Service Worker. |
 
-1. Alan adı DNS ayarlarından GitHub Pages A/CNAME kayıtlarını yönlendir.
+---
+
+<details>
+<summary><strong>🌍 İleride Özel Alan Adı (Custom Domain) Nasıl Bağlanır?</strong></summary>
+
+<br />
+
+Bu portal, ileride özel bir alan adı (ör. `acikbilim.org` veya `acikbilim.com`) aldığında **tek adımda geçiş** yapabilecek şekilde hazırlandı:
+
+1. Alan adı DNS ayarlarından GitHub Pages A / CNAME kayıtlarını yönlendir.
 2. `public/CNAME` dosyasına alan adını yaz (ör. `acikbilim.org`).
 3. `.github/workflows/deploy.yml` içindeki build adımına şu iki ortam değişkenini ekle:
    ```yaml
@@ -46,11 +93,14 @@ Bu portal, ileride özel bir alan adı (ör. `acikbilim.org` veya `acikbilim.com
      SITE_URL: https://acikbilim.org
      PUBLIC_BASE: /
    ```
-   *(İstersen 4 kardeş platformu da `fizik.acikbilim.org`, `kimya.acikbilim.org`, `matematik.acikbilim.org`, `biyoloji.acikbilim.org` alt alan adlarına aynı şekilde bağlayabilirsin!)*
+4. İstersen 4 kardeş platformu da `fizik.acikbilim.org`, `kimya.acikbilim.org`, `matematik.acikbilim.org`, `biyoloji.acikbilim.org` alt alan adlarına aynı şekilde bağlayabilirsin!
 
----
+</details>
 
-## 🚀 Yerel Kurulum
+<details>
+<summary><strong>🚀 Yerel Kurulum & Geliştirme</strong></summary>
+
+<br />
 
 ```bash
 git clone https://github.com/MeTheHan/acik-bilim.git
@@ -61,6 +111,17 @@ npm run dev
 
 Tarayıcıda `http://localhost:4321/acik-bilim/` adresini aç.
 
-## 📄 Lisans
+</details>
 
-MIT Lisansı ile tamamen özgür ve açık kaynaktır.
+---
+
+<div align="center">
+
+### 📄 Lisans
+
+Bu proje **MIT Lisansı** ile tamamen özgür ve açık kaynaktır.  
+Beğendiysen depoya bir ⭐ bırakarak daha fazla öğrenciye ulaşmasına destek olabilirsin!
+
+<sub>Üyelik yok · Reklam yok · Ücret yok · Sadece Açık Bilim 🌌</sub>
+
+</div>
