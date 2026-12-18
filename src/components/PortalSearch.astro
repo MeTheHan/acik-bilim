@@ -133,9 +133,16 @@ import { url } from '../utils/paths';
     padding: 0;
     background: transparent;
     max-width: 680px;
-    width: calc(100% - 1.5rem);
-    margin: 7vh auto auto;
+    width: calc(100% - 1.25rem);
+    margin: 5vh auto auto;
     color: var(--text);
+  }
+  @media (max-width: 600px) {
+    .search-modal {
+      width: calc(100% - 1rem);
+      margin: 0.75rem auto auto;
+    }
+    .sm-results { max-height: 62dvh; }
   }
   .search-modal::backdrop {
     background: rgba(15, 23, 42, 0.58);
@@ -158,11 +165,12 @@ import { url } from '../utils/paths';
   .sm-ico { font-size: 1.1rem; }
   .sm-top input {
     flex: 1;
+    min-width: 0;
     border: 0;
     background: transparent;
     color: var(--text);
     font: inherit;
-    font-size: 1rem;
+    font-size: 16px;
     outline: none;
   }
   .sm-esc {

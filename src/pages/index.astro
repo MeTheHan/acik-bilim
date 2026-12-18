@@ -235,6 +235,7 @@ import { url } from '../utils/paths';
     gap: 2.2rem;
     align-items: center;
   }
+  .hero-grid > * { min-width: 0; }
   .hero h1 {
     font-size: clamp(2rem, 4.2vw, 3.25rem);
     line-height: 1.12;
@@ -293,6 +294,7 @@ import { url } from '../utils/paths';
   }
   .pcard {
     padding: 1.5rem;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -339,6 +341,7 @@ import { url } from '../utils/paths';
     align-items: center;
     background: linear-gradient(135deg, var(--surface), var(--surface-2));
   }
+  .progress-hub > * { min-width: 0; }
   .ph-left h2 { margin: 0.55rem 0 0.45rem; font-size: 1.45rem; }
   .ph-left p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
   .ph-metrics {
@@ -373,7 +376,22 @@ import { url } from '../utils/paths';
     .feat-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 1.75rem 0 1.2rem; }
+    .hero-grid { gap: 1.35rem; }
+    .hero-lead { font-size: 0.96rem; }
+    .hero-search kbd { display: none; }
+    .hero-cta { flex-direction: column; }
+    .hero-cta .btn { width: 100%; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .stat { padding: 0.8rem 0.6rem; }
+    .stat strong { font-size: 1.38rem; }
+    .sec { margin-top: 2.4rem; }
+    .pcard { padding: 1.15rem; }
+    .pcard-sublinks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; }
+    .pcard-sublinks a { text-align: center; padding: 0.45rem 0.5rem; }
+    .progress-hub { padding: 1.2rem; gap: 1rem; }
+    .ph-box { padding: 0.8rem 0.6rem; }
+    .ph-box strong { font-size: 1.22rem; }
     .feat-grid { grid-template-columns: 1fr; }
   }
 </style>

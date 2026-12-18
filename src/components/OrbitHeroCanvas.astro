@@ -21,8 +21,8 @@ import { sites } from '../data/catalog';
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      W = Math.max(280, Math.floor(rect.width));
-      H = 360;
+      W = Math.max(240, Math.floor(rect.width));
+      H = W < 420 ? 275 : 350;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       canvas.style.width = `${W}px`;
@@ -39,10 +39,13 @@ import { sites } from '../data/catalog';
       ctx.clearRect(0, 0, W, H);
 
       const dark = isDark();
+      const compact = W < 420;
+      const baseR = compact ? 25 : 30;
+      const coreR = compact ? 28 : 34;
       const cx = W / 2;
-      const cy = H / 2 - 6;
-      const rx = Math.min(W * 0.36, 152);
-      const ry = Math.min(H * 0.34, 118);
+      const cy = H / 2 - 4;
+      const rx = Math.min(W / 2 - baseR - 14, 152);
+      const ry = Math.min(H / 2 - baseR - 14, 114);
 
       // Subtle radial glow
       const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, rx * 1.35);
@@ -72,7 +75,7 @@ import { sites } from '../data/catalog';
         return {
           x: cx + Math.cos(a) * rx,
           y: cy + Math.sin(a) * ry,
-          r: hoverIdx === i ? 34 : 30,
+          r: hoverIdx === i ? baseR + 3 : baseR,
         };
       });
 
@@ -87,21 +90,21 @@ import { sites } from '../data/catalog';
       });
 
       // Center core
-      const coreGrad = ctx.createLinearGradient(cx - 34, cy - 34, cx + 34, cy + 34);
+      const coreGrad = ctx.createLinearGradient(cx - coreR, cy - coreR, cx + coreR, cy + coreR);
       coreGrad.addColorStop(0, '#2563eb');
       coreGrad.addColorStop(1, '#0ca678');
       ctx.fillStyle = coreGrad;
       ctx.beginPath();
-      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#fff';
-      ctx.font = '700 20px system-ui';
+      ctx.font = compact ? '700 16px system-ui' : '700 20px system-ui';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('🌌', cx, cy - 7);
-      ctx.font = '800 10.5px system-ui';
-      ctx.fillText('AÇIK BİLİM', cx, cy + 12);
+      ctx.fillText('🌌', cx, cy - (compact ? 6 : 7));
+      ctx.font = compact ? '800 8.5px system-ui' : '800 10.5px system-ui';
+      ctx.fillText('AÇIK BİLİM', cx, cy + (compact ? 10 : 12));
 
       // Orbiting discipline nodes
       nodePos.forEach((p, i) => {
@@ -118,14 +121,14 @@ import { sites } from '../data/catalog';
         ctx.stroke();
         ctx.restore();
 
-        ctx.font = '20px system-ui';
+        ctx.font = compact ? '16px system-ui' : '20px system-ui';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(n.icon, p.x, p.y - 6);
+        ctx.fillText(n.icon, p.x, p.y - (compact ? 5 : 6));
 
         ctx.fillStyle = dark ? '#f1f5f9' : '#0f172a';
-        ctx.font = '700 10px system-ui';
-        ctx.fillText(n.name.replace('Açık ', ''), p.x, p.y + 13);
+        ctx.font = compact ? '700 8.5px system-ui' : '700 10px system-ui';
+        ctx.fillText(n.name.replace('Açık ', ''), p.x, p.y + (compact ? 11 : 13));
       });
 
       requestAnimationFrame(draw);
@@ -155,12 +158,14 @@ import { sites } from '../data/catalog';
   .orbit-wrap {
     position: relative;
     overflow: hidden;
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     background: linear-gradient(145deg, var(--surface), var(--surface-2));
   }
-  canvas { display: block; }
+  canvas { display: block; max-width: 100%; }
   .orbit-hint {
     font-size: 0.78rem;
     color: var(--text-muted);

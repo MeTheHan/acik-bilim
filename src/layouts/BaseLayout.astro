@@ -67,6 +67,29 @@ const isActive = (p: string) => current.endsWith(p) || (p === '/' && (current ==
           <button type="button" class="icon-btn" id="theme-toggle" aria-label="Temayı değiştir" title="Açık / Koyu Tema">
             <span id="theme-ico">🌙</span>
           </button>
+          <button type="button" class="icon-btn menu-btn" id="mobile-menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mobile-drawer">
+            <span id="menu-ico">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="container drawer-inner">
+          <nav class="drawer-nav" aria-label="Mobil menü">
+            <a href={url('/')} class:list={{ active: isActive('/') }}>🏠 Ana Sayfa</a>
+            <a href={url('/kesfet/')} class:list={{ active: isActive('/kesfet/') }}>🗺️ 100 Ünite & 303 Sim</a>
+            <a href={url('/yol-haritasi/')} class:list={{ active: isActive('/yol-haritasi/') }}>🎯 Çalışma Rotaları</a>
+            <a href={url('/hakkinda/')} class:list={{ active: isActive('/hakkinda/') }}>💡 Hakkında</a>
+          </nav>
+          <div class="drawer-divider">4 Kardeş Platform</div>
+          <div class="drawer-sites">
+            {sites.map((s) => (
+              <a href={s.baseUrl + '/'} target="_blank" rel="noopener" style={`--sc:${s.color}`}>
+                <span>{s.icon}</span>
+                <strong>{s.name}</strong>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </header>
@@ -132,6 +155,21 @@ const isActive = (p: string) => current.endsWith(p) || (p === '/' && (current ==
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register(swUrl).catch(() => {});
       }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const menuIco = document.getElementById('menu-ico');
+      const setDrawer = (open) => {
+        if (!drawer || !menuBtn || !menuIco) return;
+        drawer.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuIco.textContent = open ? '✕' : '☰';
+      };
+      menuBtn?.addEventListener('click', () => setDrawer(drawer?.hidden ?? false));
+      drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 860 && drawer && !drawer.hidden) setDrawer(false);
+      });
     </script>
   </body>
 </html>
@@ -220,6 +258,51 @@ const isActive = (p: string) => current.endsWith(p) || (p === '/' && (current ==
     font-size: 1rem;
   }
   .icon-btn:hover { border-color: var(--primary); }
+  .menu-btn { display: none; font-weight: 800; color: var(--text); }
+
+  .mobile-drawer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-drawer[hidden] { display: none; }
+  .drawer-inner { padding-top: 0.85rem; padding-bottom: 1.15rem; }
+  .drawer-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+  .drawer-nav a {
+    padding: 0.72rem 0.9rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .drawer-nav a.active { background: var(--primary-soft); color: var(--primary); }
+  .drawer-divider {
+    margin: 0.9rem 0 0.5rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .drawer-sites {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .drawer-sites a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--sc);
+    background: var(--bg);
+    text-decoration: none;
+    font-size: 0.86rem;
+  }
 
   .site-footer {
     margin-top: 4.5rem;
@@ -244,7 +327,10 @@ const isActive = (p: string) => current.endsWith(p) || (p === '/' && (current ==
 
   @media (max-width: 860px) {
     .nav-links { display: none; }
+    .menu-btn { display: grid; }
     .search-lbl, .search-btn kbd { display: none; }
+    .search-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
+    .brand small { display: none; }
     .foot-grid { grid-template-columns: 1fr; }
   }
 </style>

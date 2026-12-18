@@ -182,21 +182,29 @@ import { sites, totals, siteUrl } from '../data/catalog';
 
   #ex-search {
     flex: 1;
-    min-width: 220px;
-    padding: 0.52rem 0.85rem;
+    min-width: 200px;
+    padding: 0.56rem 0.85rem;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 16px;
   }
   .count-line { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); margin: 0 0 1rem; }
 
   .ex-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 1rem;
+  }
+  @media (max-width: 640px) {
+    .toolbar { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.85rem; }
+    .tab-group { display: grid; grid-template-columns: 1fr 1fr; }
+    .tab { text-align: center; padding: 0.55rem 0.5rem; font-size: 0.84rem; }
+    .filter-group { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.2rem; -webkit-overflow-scrolling: touch; }
+    .fchip { flex-shrink: 0; }
+    #ex-search { width: 100%; min-width: 0; }
   }
   .ex-card {
     padding: 1.2rem;
